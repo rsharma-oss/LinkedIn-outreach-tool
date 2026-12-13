@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WarmLI · How It Works</title>
+<meta name="description" content="WarmLI — the people who trust you, kept warm. Rank your LinkedIn connections into a prioritized outreach list, in your browser.">
+<meta name="theme-color" content="#0A2A4D">
+<meta property="og:title" content="WarmLI · How It Works">
+<meta property="og:description" content="The people who trust you, kept warm. Rank your LinkedIn network — private, in your browser.">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   WarmLI design tokens — blue-led, warm accent
+   Rule: blue is the room, amber is the hearth.
+   Amber never covers full surfaces.
+   ============================================================ */
+:root {
+  --navy: #0A2A4D;
+  --blue: #0A66C2;
+  --sky: #7AB5F5;
+  --frost: #F0F6FD;
+  --paper: #F6F9FC;
+  --card: #FFFFFF;
+  --border: #E1E8F0;
+  --border-blue: #C7DCF5;
+  --ink: #12233B;
+  --sub: #5B6B7F;
+  --faint: #8FB8E8;
+  --onnavy: #C7DAF2;
+  --amber: #F59E0B;
+  --ember: #B45309;
+  --amber-tint: #FDF6E9;
+  --amber-border: #F0DFA8;
+  --good: #157347;
+  --good-tint: #E8F4EC;
+  --warn: #B45309;
+  --warn-tint: #FDF6E9;
+  --bad: #B42318;
+  --bad-tint: #FBEBEA;
+  --font-head: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(10,42,77,.06), 0 4px 16px rgba(10,42,77,.06);
+  --shadow-lift: 0 4px 8px rgba(10,42,77,.08), 0 12px 32px rgba(10,42,77,.10);
+  --glow: radial-gradient(circle, rgba(245,158,11,.28) 0%, rgba(245,158,11,0) 70%);
+  --maxw: 1080px;
+  --gutter: 24px;
+}
+
+/* ---- reset + base ---- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  font-size:16px;line-height:1.6;color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;color:var(--navy);line-height:1.2;}
+h1{font-size:2.5rem;line-height:1.15;}
+h2{font-size:1.75rem;}
+h3{font-size:1.25rem;line-height:1.3;}
+p{color:var(--ink);}
+a{color:var(--blue);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+
+.kicker{
+  font-weight:700;font-size:.75rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);
+}
+
+/* ---- header ---- */
+.w-hdr{
+  position:sticky;top:0;z-index:50;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+.w-hdr-inner{
+  max-width:var(--maxw);margin:0 auto;
+  padding:14px var(--gutter);
+  display:flex;align-items:center;gap:24px;justify-content:space-between;
+}
+.w-brand{
+  display:flex;flex-direction:column;gap:2px;
+  text-decoration:none;color:var(--navy);
+}
+.w-brand:hover{text-decoration:none;}
+.w-wordmark{
+  font-family:var(--font-head);font-weight:700;font-size:1.5rem;
+  line-height:1;color:var(--navy);letter-spacing:-.01em;
+}
+.w-wordmark .w-li{color:var(--amber);}
+.w-tag{
+  font-size:.75rem;color:var(--sub);
+  font-weight:500;
+}
+.w-nav{display:flex;align-items:center;gap:4px;}
+.w-nav a{
+  color:var(--sub);font-weight:500;font-size:.9rem;
+  padding:8px 12px;border-radius:var(--r-sm);
+  text-decoration:none;
+  transition:background 120ms,color 120ms;
+}
+.w-nav a:hover{color:var(--navy);background:var(--frost);text-decoration:none;}
+.w-nav a.is-active{color:var(--navy);font-weight:600;}
+.w-nav .w-cta{
+  background:var(--navy);color:#fff;
+  padding:9px 16px;border-radius:var(--r-md);
+  font-weight:600;
+  transition:box-shadow 120ms,transform 120ms;
+}
+.w-nav .w-cta:hover{color:#fff;background:var(--navy);box-shadow:var(--shadow-lift);transform:translateY(-1px);}
+
+/* ---- hero (navy — the room) ---- */
+.hero{
+  background:var(--navy);color:#fff;
+  padding:88px var(--gutter) 96px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1;}
+.hero-kicker{
+  color:var(--sky);
+  font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.hero h1{
+  color:#fff;font-size:3rem;line-height:1.1;
+  margin-bottom:18px;letter-spacing:-.01em;
+}
+.hero h1 .glow-phrase{
+  position:relative;display:inline-block;
+}
+.hero h1 .glow-phrase::after{
+  content:"";position:absolute;inset:-16px -24px;
+  background:var(--glow);
+  z-index:-1;pointer-events:none;
+}
+.hero-sub{
+  color:var(--onnavy);font-size:1.075rem;line-height:1.6;
+  max-width:620px;margin:0 auto 36px;
+}
+.hero-btns{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:32px;
+}
+.btn-primary-amber{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--amber);color:var(--navy);
+  padding:14px 22px;border-radius:var(--r-md);
+  font-weight:600;font-size:.95rem;
+  border:0;text-decoration:none;
+  transition:transform 120ms,box-shadow 120ms;
+}
+.btn-primary-amber:hover{transform:translateY(-1px);box-shadow:var(--shadow-lift);text-decoration:none;color:var(--navy);}
+.btn-primary-amber .bgd-num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--navy);color:#fff;
+  font-weight:700;font-size:.8rem;
+  display:inline-grid;place-items:center;flex:0 0 24px;
+}
+.btn-primary-amber .bgd-sub{
+  display:block;font-size:.7rem;font-weight:500;
+  color:var(--ember);line-height:1.3;margin-top:2px;
+}
+.btn-primary-amber .bgd-txt{display:flex;flex-direction:column;align-items:flex-start;}
+.btn-primary-amber .bgd-arw{font-size:1rem;opacity:.75;}
+.btn-outline-sky{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:#fff;
+  padding:14px 22px;border-radius:var(--r-md);
+  font-weight:500;font-size:.95rem;
+  border:1px solid var(--sky);text-decoration:none;
+  transition:background 120ms;
+}
+.btn-outline-sky:hover{background:rgba(122,181,245,.12);text-decoration:none;color:#fff;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);color:var(--onnavy);
+  padding:8px 14px;border-radius:var(--r-pill);
+  font-size:.78rem;font-weight:500;
+  border:1px solid rgba(255,255,255,.14);
+  cursor:pointer;font-family:inherit;
+  transition:background 120ms;
+}
+.hero-badge:hover{background:rgba(255,255,255,.14);}
+.hero-badge .hb-mon{color:var(--amber);font-weight:600;}
+
+/* ---- section rhythm ---- */
+.section{padding:96px var(--gutter);}
+.section-alt{background:var(--frost);}
+.section-navy{background:var(--navy);color:#fff;}
+.section-navy h2{color:#fff;}
+.section-navy p{color:var(--onnavy);}
+.section-inner{max-width:var(--maxw);margin:0 auto;}
+.section-label{
+  color:var(--blue);font-weight:700;font-size:.75rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-title{
+  font-size:2rem;color:var(--navy);
+  margin-bottom:40px;
+}
+
+/* ---- get-data card (3-step flow) ---- */
+.start-card{
+  background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);
+  padding:40px;
+  display:flex;gap:32px;align-items:flex-start;
+}
+.start-illus{
+  flex:0 0 auto;width:72px;height:72px;
+  border-radius:var(--r-lg);
+  background:var(--frost);
+  display:grid;place-items:center;
+  color:var(--blue);
+}
+.start-body{flex:1;min-width:0;}
+.start-body h3{margin-bottom:18px;}
+.steps-row{
+  display:flex;flex-direction:column;gap:14px;
+  margin:24px 0 20px;
+}
+.step-row{display:flex;gap:14px;align-items:flex-start;}
+.step-num-blue{
+  flex:0 0 32px;width:32px;height:32px;
+  background:var(--frost);color:var(--blue);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--font-head);font-weight:700;font-size:.9rem;
+}
+.step-text{color:var(--ink);line-height:1.55;}
+.step-text strong{color:var(--navy);font-weight:600;}
+
+/* ---- callouts (the two approved patterns) ---- */
+.callout-amber{
+  background:var(--amber-tint);
+  border-left:3px solid var(--amber-border);
+  padding:14px 18px;border-radius:var(--r-sm);
+  font-size:.92rem;line-height:1.55;color:var(--ink);
+  margin:16px 0;
+}
+.callout-amber .ember-lead{
+  color:var(--ember);font-weight:700;
+}
+.callout-frost{
+  background:var(--frost);
+  border-left:3px solid var(--border-blue);
+  padding:12px 16px;border-radius:var(--r-sm);
+  font-size:.88rem;line-height:1.55;color:var(--sub);
+  margin:14px 0;
+}
+.callout-frost .blue-lead{color:var(--blue);font-weight:700;}
+
+/* ---- "how the 3 tools connect" row ---- */
+.flow-row{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:20px;align-items:center;
+}
+.flow-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:24px;
+  text-align:center;
+  box-shadow:var(--shadow-card);
+  transition:transform 120ms,box-shadow 120ms;
+}
+.flow-card a{display:block;text-decoration:none;color:inherit;}
+.flow-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);}
+.flow-icon{
+  width:48px;height:48px;margin:0 auto 12px;
+  color:var(--navy);
+  display:grid;place-items:center;
+  background:var(--frost);border-radius:var(--r-md);
+}
+.flow-name{
+  font-family:var(--font-head);font-weight:700;font-size:1.05rem;
+  color:var(--navy);margin-bottom:4px;
+}
+.flow-tag{font-size:.82rem;color:var(--sub);}
+.flow-arrow{color:var(--border-blue);font-size:1.5rem;font-weight:700;}
+
+/* ---- tool sections (01/02/03) ---- */
+.tool-section{padding:96px var(--gutter);}
+.tool-inner{
+  max-width:720px;margin:0 auto;
+}
+.tool-num{
+  font-family:var(--font-head);font-weight:700;
+  font-size:2.25rem;color:var(--navy);
+  opacity:.4;margin-bottom:8px;
+}
+.tool-icon-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.tool-icon{color:var(--navy);width:28px;height:28px;}
+.tool-name{
+  font-family:var(--font-head);font-weight:700;
+  font-size:1.5rem;color:var(--navy);
+}
+.tool-tag{color:var(--sub);font-size:1.025rem;margin-bottom:32px;line-height:1.5;}
+.tool-section .steps-row{margin:24px 0;}
+.tier-chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;
+}
+.tier-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:var(--r-pill);
+  background:var(--frost);font-size:.78rem;font-weight:600;
+  border:1px solid var(--border-blue);
+}
+.tier-chip-t1{color:var(--blue);}
+.tier-chip-t2{color:var(--sky);background:var(--frost);}
+.tier-chip-t3{color:var(--sub);background:var(--card);border-color:var(--border);}
+.tool-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:24px;
+  color:var(--blue);font-weight:600;font-size:.95rem;
+  text-decoration:none;
+  padding:8px 0;
+}
+.tool-cta:hover{text-decoration:underline;}
+.tool-cta::after{content:"→";transition:transform 120ms;}
+.tool-cta:hover::after{transform:translateX(3px);}
+.kw-details{
+  margin-top:18px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  padding:14px 18px;
+}
+.kw-details summary{
+  cursor:pointer;font-weight:600;font-size:.88rem;
+  color:var(--blue);list-style:none;
+}
+.kw-details summary::-webkit-details-marker{display:none;}
+.kw-details summary::before{content:'▸ ';}
+.kw-details[open] summary::before{content:'▾ ';}
+.kw-body{margin-top:12px;font-size:.85rem;line-height:1.65;color:var(--sub);}
+.kw-body p{margin:0 0 8px;}
+.kw-body b{color:var(--navy);}
+
+/* ---- FAQ ---- */
+.faq-list{
+  background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-item:last-child{border-bottom:0;}
+.faq-toggle{display:none;}
+.faq-label{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 26px;cursor:pointer;
+  font-weight:600;color:var(--navy);font-size:1rem;
+  transition:background 120ms;
+  gap:12px;
+}
+.faq-label:hover{background:var(--frost);}
+.faq-icon{
+  width:24px;height:24px;flex:0 0 24px;
+  border-radius:50%;background:var(--frost);
+  color:var(--blue);
+  display:grid;place-items:center;
+  font-size:1.1rem;font-weight:700;line-height:1;
+  transition:transform 180ms;
+}
+.faq-toggle:checked ~ .faq-label .faq-icon{transform:rotate(45deg);}
+.faq-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 260ms ease;
+}
+.faq-toggle:checked ~ .faq-body{max-height:1200px;}
+.faq-body-inner{
+  padding:0 26px 26px;
+  color:var(--ink);line-height:1.7;
+}
+.faq-body-inner p{margin-bottom:12px;}
+.faq-body-inner p:last-child{margin-bottom:0;}
+.faq-body-inner ol{margin:0 0 12px 22px;display:flex;flex-direction:column;gap:8px;color:var(--ink);}
+.faq-body-inner ol li{color:var(--ink);line-height:1.6;}
+.faq-body-inner strong{color:var(--navy);font-weight:600;}
+.trust-list{
+  border-left:3px solid var(--good);
+  background:var(--good-tint);
+  padding:12px 14px;
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  margin:8px 0 12px;
+}
+.trust-list ol{margin:0 0 0 18px;}
+.cmp-table{
+  width:100%;border-collapse:collapse;font-size:.88rem;
+  margin-top:8px;border-radius:var(--r-sm);overflow:hidden;
+}
+.cmp-table thead tr{background:var(--navy);color:#fff;}
+.cmp-table th{padding:10px 12px;text-align:left;font-weight:600;font-size:.82rem;}
+.cmp-table tbody tr:nth-child(odd){background:var(--card);}
+.cmp-table tbody tr:nth-child(even){background:var(--frost);}
+.cmp-table td{padding:10px 12px;color:var(--ink);border-bottom:1px solid var(--border);}
+.cmp-table td.check{color:var(--good);font-weight:600;}
+.cmp-table td.partial{color:var(--ember);}
+
+/* ---- "Wi-Fi off" navy band ---- */
+.wifi-band{
+  background:var(--navy);color:#fff;
+  padding:88px var(--gutter);text-align:center;
+}
+.wifi-band h2{color:#fff;margin-bottom:14px;}
+.wifi-band p{color:var(--onnavy);max-width:560px;margin:0 auto 28px;line-height:1.6;}
+.wifi-dl-row{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;
+}
+.btn-dl{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:#fff;
+  padding:10px 20px;border-radius:var(--r-md);
+  font-weight:500;font-size:.88rem;
+  border:1px solid var(--sky);text-decoration:none;
+  transition:background 120ms;
+}
+.btn-dl:hover{background:rgba(122,181,245,.12);text-decoration:none;color:#fff;}
+.wifi-note{color:var(--faint);font-size:.78rem;margin:0 auto;max-width:460px;}
+
+/* ---- final CTA + Willis ---- */
+.final-cta{
+  background:var(--frost);padding:88px var(--gutter);text-align:center;
+}
+.final-cta .willis-hearth{
+  position:relative;display:inline-block;
+  margin-bottom:20px;
+}
+.willis-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  display:grid;place-items:center;position:relative;z-index:1;
+  color:var(--navy);font-family:var(--font-head);font-weight:700;font-size:1.5rem;
+  box-shadow:var(--shadow-card);
+}
+.willis-hearth::before{
+  content:"";position:absolute;inset:-28px;
+  background:var(--glow);z-index:0;pointer-events:none;
+}
+.willis-line{
+  color:var(--ember);font-weight:600;font-size:.95rem;
+  margin-bottom:28px;
+}
+.final-cta h2{margin-bottom:12px;}
+.final-cta p{color:var(--sub);max-width:520px;margin:0 auto 32px;}
+.btn-primary-navy{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy);color:#fff;
+  padding:14px 28px;border-radius:var(--r-md);
+  font-weight:600;font-size:1rem;
+  text-decoration:none;border:0;
+  transition:transform 120ms,box-shadow 120ms;
+}
+.btn-primary-navy:hover{transform:translateY(-1px);box-shadow:var(--shadow-lift);color:#fff;text-decoration:none;}
+
+/* ---- footer ---- */
+.w-ftr{
+  background:var(--navy);color:var(--onnavy);
+  padding:48px var(--gutter);text-align:center;
+}
+.w-ftr-inner{max-width:var(--maxw);margin:0 auto;}
+.w-ftr-wordmark{
+  font-family:var(--font-head);font-weight:700;font-size:1.25rem;color:#fff;
+  margin-bottom:8px;
+}
+.w-ftr-wordmark .w-li{color:var(--amber);}
+.w-ftr-tag{font-size:.85rem;color:var(--onnavy);margin-bottom:20px;}
+.w-ftr-by{
+  font-size:.78rem;color:var(--faint);margin-bottom:24px;
+}
+.w-ftr-by a{color:var(--onnavy);}
+.w-ftr-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.w-ftr-links a,.w-ftr-links button{
+  color:var(--onnavy);font-size:.85rem;
+  background:transparent;border:0;cursor:pointer;
+  font-family:inherit;text-decoration:underline;text-underline-offset:3px;
+}
+.w-ftr-links a:hover,.w-ftr-links button:hover{color:#fff;}
+
+/* ---- responsive ---- */
+@media (max-width:860px){
+  .section{padding:64px var(--gutter);}
+  .tool-section{padding:64px var(--gutter);}
+  .hero{padding:64px var(--gutter) 72px;}
+  .hero h1{font-size:2.25rem;}
+  .start-card{flex-direction:column;padding:28px;gap:20px;}
+  .start-illus{width:56px;height:56px;}
+  .flow-row{grid-template-columns:1fr;gap:12px;}
+  .flow-arrow{display:none;}
+  .w-tag{display:none;}
+  .w-nav{gap:2px;}
+  .w-nav a{padding:6px 8px;font-size:.82rem;}
+  .w-nav a:not(.w-cta):not(.is-active){display:none;}
+}
+@media (max-width:520px){
+  .hero h1{font-size:1.9rem;}
+  .section-title{font-size:1.5rem;}
+}
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+
+/* ---- focus rings ---- */
+a:focus-visible,button:focus-visible,.faq-label:focus-visible,.hero-badge:focus-visible,.btn-dl:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;
+}
+</style>
+
+<!-- FAQ schema markup for search -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Yes. WarmLI is a static HTML page with no server — it physically cannot receive your data. Everything runs in your browser's local memory and disappears when you close the tab. Verify with DevTools, View Source, or by running it with Wi-Fi off."}},
+    {"@type":"Question","name":"Do I need to pay?","acceptedAnswer":{"@type":"Answer","text":"No. All three tools are free. No account needed."}},
+    {"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"About five minutes once you have your LinkedIn export. The tools load instantly."}},
+    {"@type":"Question","name":"LinkedIn sent me two zip files. What's the difference?","acceptedAnswer":{"@type":"Answer","text":"One request triggers two zip files. The Basic export arrives within 24 hours and contains Connections and Messages — enough to run the ICP Finder and Playbook. The Complete export arrives within 72 hours and adds Reactions, Comments, Posts, Invitations, and full profile history for the Dashboard."}},
+    {"@type":"Question","name":"Why doesn't this work on my phone?","acceptedAnswer":{"@type":"Answer","text":"The tools are desktop by design. Loading data also uses the browser's folder picker, which mobile browsers don't support. Read and explore the demos on a phone; load your own data on a laptop or desktop."}},
+    {"@type":"Question","name":"Why do you recommend Chrome or Edge over Safari?","acceptedAnswer":{"@type":"Answer","text":"Safari works too. Chrome and Edge give the smoothest path for two reasons: one-click folder upload (the File System Access API is Chromium-only), and more per-tab storage headroom for very large networks. Firefox is not supported. Nothing ever leaves your browser either way."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ HEADER ══════════════════════════════════════════ -->
+<header class="w-hdr">
+  <div class="w-hdr-inner">
+    <a class="w-brand" href="/" aria-label="WarmLI — home">
+      <span class="w-wordmark">Warm<span class="w-li">LI</span></span>
+      <span class="w-tag">The people who trust you, kept warm.</span>
+    </a>
+    <nav class="w-nav" aria-label="Main">
+      <a href="#" class="is-active">How It Works</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="icp-finder.html">ICP Finder</a>
+      <a href="playbook.html">Playbook</a>
+      <a href="demo.html" class="w-cta">Request a Demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════ HERO ══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">How WarmLI works</div>
+    <h1>The people who trust you are <span class="glow-phrase">already in your network</span>.</h1>
+    <p class="hero-sub">WarmLI ranks your LinkedIn connections into a short, prioritized list — who to reach out to first, what to say, and why they'll take your call. Private, in your browser, free.</p>
+
+    <div class="hero-btns">
+      <a class="btn-primary-amber" href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">
+        <span class="bgd-num">1</span>
+        <span class="bgd-txt"><b>Get your LinkedIn data</b><span class="bgd-sub">Opens LinkedIn → Request archive · ~10 min–24 h</span></span>
+        <span class="bgd-arw">↗</span>
+      </a>
+      <a class="btn-outline-sky" href="#flow">See how it works ↓</a>
+    </div>
+
+    <button type="button" class="hero-badge" onclick="openMonitor()" title="See the live upload monitor">
+      🔒 100% local · No server · <span class="hb-mon">watch the live monitor ↗</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ GET YOUR DATA ══════════════════════════════════════════ -->
+<section class="section" id="start">
+  <div class="section-inner">
+    <div class="section-label">Before you begin</div>
+    <h2 class="section-title">First: get your LinkedIn data</h2>
+
+    <div class="start-card">
+      <div class="start-illus" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+      <div class="start-body">
+        <h3>Download your LinkedIn export</h3>
+        <a class="btn-primary-amber" style="margin:14px 0 4px" href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">
+          <span class="bgd-num">1</span>
+          <span class="bgd-txt"><b>Get your LinkedIn data</b><span class="bgd-sub">Opens LinkedIn → Request archive · ~10 min–24 h</span></span>
+          <span class="bgd-arw">↗</span>
+        </a>
+
+        <div class="steps-row">
+          <div class="step-row">
+            <div class="step-num-blue">1</div>
+            <p class="step-text">Tap <strong>Get your LinkedIn data</strong> above (or LinkedIn <strong>Settings → Data Privacy → Get a copy of your data</strong>).</p>
+          </div>
+          <div class="step-row">
+            <div class="step-num-blue">2</div>
+            <p class="step-text">Select all data, then click <strong>Request archive</strong>.</p>
+          </div>
+          <div class="step-row">
+            <div class="step-num-blue">3</div>
+            <p class="step-text">One request triggers <strong>two separate zip files</strong>. The <strong>Basic</strong> file arrives within 24 hours; the <strong>Complete</strong> file within 72 hours. Both load into WarmLI the same way.</p>
+          </div>
+        </div>
+
+        <div class="callout-amber">
+          <span class="ember-lead">Don't wait for both.</span> Load the Basic file as soon as it lands — it's enough to run the ICP Finder and Playbook. When the Complete file arrives, drop it into the Dashboard for the full picture.
+        </div>
+
+        <div class="callout-frost">
+          <span class="blue-lead">Works with English-language LinkedIn exports.</span> LinkedIn translates column headers by account language — switch your LinkedIn to English before requesting your archive.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FLOW (3 tools) ══════════════════════════════════════════ -->
+<section class="section section-alt" id="flow">
+  <div class="section-inner">
+    <div class="section-label">The flow</div>
+    <h2 class="section-title">How the three tools work together</h2>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <a href="dashboard.html">
+          <div class="flow-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </div>
+          <div class="flow-name">Dashboard</div>
+          <div class="flow-tag">See your network at a glance</div>
+        </a>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">›</div>
+      <div class="flow-card">
+        <a href="icp-finder.html">
+          <div class="flow-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <div class="flow-name">ICP Finder</div>
+          <div class="flow-tag">Rank who to reach out to</div>
+        </a>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">›</div>
+      <div class="flow-card">
+        <a href="playbook.html">
+          <div class="flow-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          </div>
+          <div class="flow-name">Playbook</div>
+          <div class="flow-tag">Send the right message</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ TOOL 01 — DASHBOARD ══════════════════════════════════════════ -->
+<section class="tool-section" id="dashboard">
+  <div class="tool-inner">
+    <div class="tool-num">01</div>
+    <div class="tool-icon-row">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      <div class="tool-name">Dashboard</div>
+    </div>
+    <p class="tool-tag">The full picture of your network — in a few seconds, from a file you already have.</p>
+
+    <div class="steps-row">
+      <div class="step-row">
+        <div class="step-num-blue">1</div>
+        <p class="step-text">Drop your LinkedIn <strong>.zip file</strong> onto the upload area. No account needed.</p>
+      </div>
+      <div class="step-row">
+        <div class="step-num-blue">2</div>
+        <p class="step-text">Wait a few seconds while it parses. Everything runs in your browser's memory.</p>
+      </div>
+      <div class="step-row">
+        <div class="step-num-blue">3</div>
+        <p class="step-text">See your KPIs, hero chart, and recent activity: <strong>who you know, who you're warm with, who's ready to message.</strong></p>
+      </div>
+    </div>
+
+    <div class="callout-amber">
+      <span class="ember-lead">💡 Warmth you didn't know you had.</span> Most people spot <strong>3–5 contacts they'd forgotten about</strong> in the first minute — endorsements, old recommendations, companies they already follow.
+    </div>
+
+    <a class="tool-cta" href="dashboard.html">Open the Dashboard </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ TOOL 02 — ICP FINDER ══════════════════════════════════════════ -->
+<section class="tool-section section-alt" id="icp-finder">
+  <div class="tool-inner">
+    <div class="tool-num">02</div>
+    <div class="tool-icon-row">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <div class="tool-name">ICP Finder</div>
+    </div>
+    <p class="tool-tag">Rank every connection. Find the people who'd take your call first.</p>
+
+    <div class="steps-row">
+      <div class="step-row">
+        <div class="step-num-blue">1</div>
+        <p class="step-text">Load the same files (or click <strong>Choose CSV Files</strong> in Safari).</p>
+      </div>
+      <div class="step-row">
+        <div class="step-num-blue">2</div>
+        <p class="step-text">Your connections are scored into three tiers:</p>
+      </div>
+    </div>
+
+    <div class="tier-chips">
+      <span class="tier-chip tier-chip-t1">T1 · Decision maker</span>
+      <span class="tier-chip tier-chip-t2">T2 · Ecosystem partner</span>
+      <span class="tier-chip tier-chip-t3">T3 · Adjacent role</span>
+    </div>
+
+    <div class="steps-row" style="margin-top:14px;">
+      <div class="step-row">
+        <div class="step-num-blue">3</div>
+        <p class="step-text">Open <strong>Outreach Plan</strong> to see exactly who to contact first, and which message to lead with.</p>
+      </div>
+    </div>
+
+    <div class="callout-amber">
+      <span class="ember-lead">Tiers are structure, warmth is the feeling.</span> T1 is where the deal lives; T2 opens doors; T3 keeps the room warm. Warm contacts inside any tier get the first message.
+    </div>
+
+    <details class="kw-details">
+      <summary>See the default keyword lists</summary>
+      <div class="kw-body">
+        <p><b>T1 · Decision maker</b> (job title) — founder, CEO, CMO, president, owner, VP / head of / director of marketing · growth · ecommerce…</p>
+        <p><b>T2 · Ecosystem partner</b> (title + company) — shopify, klaviyo, gorgias, recharge, attentive… plus roles like fractional CMO, retention specialist…</p>
+        <p><b>T3 · Adjacent role</b> (job title) — marketing manager, digital · content · performance marketing, brand manager, growth, creative director…</p>
+        <p style="color:var(--sub);">First match wins (T1 → T2 → T3). Not your market? <b>Customize the keywords</b> inside the ICP Finder — or we'll build them with you.</p>
+      </div>
+    </details>
+
+    <a class="tool-cta" href="icp-finder.html">Open the ICP Finder </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ TOOL 03 — PLAYBOOK ══════════════════════════════════════════ -->
+<section class="tool-section" id="playbook">
+  <div class="tool-inner">
+    <div class="tool-num">03</div>
+    <div class="tool-icon-row">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+      <div class="tool-name">Playbook</div>
+    </div>
+    <p class="tool-tag">Ready-to-send messages, paired to each ranked contact. One click, your voice.</p>
+
+    <div class="steps-row">
+      <div class="step-row">
+        <div class="step-num-blue">1</div>
+        <p class="step-text">Once the ICP Finder has run, open the <strong>Playbook</strong> from the step rail.</p>
+      </div>
+      <div class="step-row">
+        <div class="step-num-blue">2</div>
+        <p class="step-text">See your <strong>top contacts in a priority queue</strong>, grouped by what to send first.</p>
+      </div>
+      <div class="step-row">
+        <div class="step-num-blue">3</div>
+        <p class="step-text"><strong>Copy a pre-written message</strong>, personalize the one line that matters, send it on LinkedIn.</p>
+      </div>
+    </div>
+
+    <div class="callout-amber">
+      <span class="ember-lead">Written to earn a reply.</span> Each template is scripted for a conversation, not an impression. No "quick question?", no urgency, no pitch in message one.
+    </div>
+
+    <a class="tool-cta" href="playbook.html">Open the Playbook </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FAQ ══════════════════════════════════════════ -->
+<section class="section section-alt" id="faq">
+  <div class="section-inner">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Short, honest answers</h2>
+
+    <div class="faq-list">
+      <!-- Q1 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq1" class="faq-toggle">
+        <label class="faq-label" for="faq1">
+          Is my data safe? How do I know this isn't collecting my network?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>Yes — and you don't have to take our word for it. WarmLI is a static HTML page. <strong>There is no server. It physically cannot receive your data.</strong> Everything runs in your browser's local memory and disappears the moment you close the tab.</p>
+            <p>Three ways to verify yourself:</p>
+            <div class="trust-list">
+              <ol>
+                <li><strong>DevTools → Network tab</strong> (right-click → Inspect). Load your data. You'll see requests for fonts and chart libraries, and nothing else. Zero bytes of your data sent anywhere.</li>
+                <li><strong>View Page Source.</strong> Every line is plain JavaScript. No upload calls, no tracking scripts, no analytics.</li>
+                <li><strong>Run it with Wi-Fi off.</strong> Download an offline bundle below, kill your network, load your data. If anything were being sent anywhere, it would fail. It doesn't.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq2" class="faq-toggle">
+        <label class="faq-label" for="faq2">
+          Do I need to pay?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>No. All three tools are free. No account needed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq3" class="faq-toggle">
+        <label class="faq-label" for="faq3">
+          How long does setup take?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>About five minutes once you have your LinkedIn export. The tools load instantly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq4" class="faq-toggle">
+        <label class="faq-label" for="faq4">
+          LinkedIn sent me two zip files from the same request. What's the difference?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>One LinkedIn request triggers two separate zips — both load into WarmLI the same way (drag &amp; drop, or Choose CSV Files in Safari). They just arrive at different times:</p>
+            <p><strong>Basic export</strong> arrives within 24 hours. Contains Connections and Messages — enough for the ICP Finder and Playbook. Start here.</p>
+            <p><strong>Complete export</strong> arrives within 72 hours. Adds Reactions, Comments, Posts, Invitations, and full profile history. Load it into the Dashboard for the full picture.</p>
+            <table class="cmp-table" role="table">
+              <thead>
+                <tr><th>Tool</th><th>Basic file</th><th>Complete file</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dashboard</td><td class="partial">Partial — connections &amp; messages only</td><td class="check">✓ Full analytics</td></tr>
+                <tr><td>ICP Finder</td><td class="check">✓ Fully works</td><td class="check">✓ Fully works</td></tr>
+                <tr><td>Playbook</td><td class="check">✓ Fully works</td><td class="check">✓ Fully works</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq5" class="faq-toggle">
+        <label class="faq-label" for="faq5">
+          Why doesn't this work on my phone?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>These are <strong>desktop tools by design</strong> — dense dashboards, large tables, and charts that need real screen width to be readable.</p>
+            <p>There's also a hard technical reason: loading your export uses the browser's folder picker (the File System Access API), which <strong>mobile browsers don't support</strong>. You can read this page and explore the demos on a phone; load your own data on a laptop or desktop.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="faq-item">
+        <input type="checkbox" id="faq6" class="faq-toggle">
+        <label class="faq-label" for="faq6">
+          Why do you recommend Chrome or Edge instead of Safari?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>It works in Safari too — Chrome and Edge just give the smoothest path, for two reasons. <em>(Firefox isn't supported.)</em></p>
+            <ol>
+              <li><strong>One-click folder upload.</strong> The Select Export Folder button uses the File System Access API, which only Chromium browsers implement. In Safari you pick the CSV files manually — a couple more clicks, same result.</li>
+              <li><strong>Storage headroom.</strong> Safari caps per-tab storage (~5 MB) lower than Chrome (~10 MB), so very large networks (10k+ connections) can hit the limit. Either way, nothing ever leaves your browser.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ WI-FI OFF BAND ══════════════════════════════════════════ -->
+<section class="wifi-band" id="offline">
+  <div class="section-inner">
+    <div class="hero-kicker">Still not convinced?</div>
+    <h2>Run it with Wi-Fi off.</h2>
+    <p>Download the tools as standalone HTML files. Open them in your browser, turn off your internet, and load your data. If anything were being sent to a server, it would fail. It doesn't.</p>
+    <div class="wifi-dl-row">
+      <a class="btn-dl" href="dashboard-offline.html" download>
+        <span aria-hidden="true">⬇</span> Dashboard (offline)
+      </a>
+      <a class="btn-dl" href="icp-finder-offline.html" download>
+        <span aria-hidden="true">⬇</span> ICP Finder (offline)
+      </a>
+    </div>
+    <p class="wifi-note">Single HTML files with every dependency bundled inline. No internet needed after download. All processing works fully offline.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FINAL CTA + WILLIS ══════════════════════════════════════════ -->
+<section class="final-cta">
+  <div class="section-inner">
+    <div class="willis-hearth" aria-hidden="true">
+      <div class="willis-avatar">W</div>
+    </div>
+    <p class="willis-line">Need a hand? Ask Willis.</p>
+
+    <h2>Ready to find the people who'd take your call?</h2>
+    <p>See the whole toolkit in action — we'll walk you through it live, in your own browser, in about fifteen minutes.</p>
+    <a class="btn-primary-navy" href="demo.html">Request a demo →</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOTER ══════════════════════════════════════════ -->
+<footer class="w-ftr">
+  <div class="w-ftr-inner">
+    <div class="w-ftr-wordmark">Warm<span class="w-li">LI</span></div>
+    <div class="w-ftr-tag">The people who trust you, kept warm.</div>
+    <div class="w-ftr-by">
+      Built by <a href="https://growthautomated.ai" target="_blank" rel="noopener">Growth Automated</a> · Not affiliated with LinkedIn.
+    </div>
+    <div class="w-ftr-links">
+      <button type="button" onclick="openWillis()">Ask Willis</button>
+      <a href="#" onclick="reportIssue();return false;">Report an issue</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Lightweight scripts — no analytics, no external calls.
+// All of these are stubs that the integrated app's willis.js overrides
+// via window.openPrivacyMonitor / window.Willis / window.reportIssue.
+function openMonitor(){
+  if (window.openPrivacyMonitor) window.openPrivacyMonitor();
+}
+function openWillis(){
+  if (window.Willis && typeof window.Willis.open === 'function') window.Willis.open();
+}
+function reportIssue(){
+  // When integrated, willis.js replaces this with the gaReport dialog
+  // (Copy / Gmail compose / mailto), configured via WILLIS_CONFIG.reportEmail.
+  // Standalone fallback: open the mail client with no recipient so the user picks one.
+  var L = [
+    'Describe the issue here:', '',
+    '- What happened: ',
+    '- What you expected: ', '',
+    '--- Diagnostics (auto-filled · no LinkedIn data) ---',
+    'Page: ' + location.pathname,
+    'Browser: ' + navigator.userAgent,
+    'Screen: ' + screen.width + 'x' + screen.height + ' · Window: ' + innerWidth + 'x' + innerHeight
+  ];
+  if (window.gaReport) { window.gaReport(); return; }
+  window.location.href = 'mailto:?subject=' +
+    encodeURIComponent('[WarmLI] ' + document.title) +
+    '&body=' + encodeURIComponent(L.join('\n'));
+}
+// Auto-open a FAQ when linked directly via #faqN
+(function(){
+  function openHashFaq(){
+    var h = location.hash;
+    if (/^#faq\d+$/.test(h)) {
+      var cb = document.getElementById(h.slice(1));
+      if (cb && cb.classList.contains('faq-toggle')) {
+        cb.checked = true;
+        var it = cb.closest('.faq-item');
+        if (it) it.scrollIntoView({block:'center'});
+      }
+    }
+  }
+  if (document.readyState !== 'loading') openHashFaq();
+  else document.addEventListener('DOMContentLoaded', openHashFaq);
+  window.addEventListener('hashchange', openHashFaq);
+})();
+</script>
+</body>
+</html>
