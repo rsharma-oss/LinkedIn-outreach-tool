@@ -1168,7 +1168,10 @@ function showTab(id, el) {
   const dateStr = exported.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
 
   // ── Update header & banner ─────────────────────────────────────────────────
-  document.querySelector('.header-sub').textContent =
+  // The shared WarmLI header (.lv-hdr) has no .header-sub, so guard it: an unguarded
+  // write here threw and aborted the whole live-data swap, leaving the page in demo mode.
+  const headerSub = document.querySelector('.header-sub');
+  if (headerSub) headerSub.textContent =
     `[Your Company] · ${totalConns.toLocaleString()} Connections Analysed · ${dateStr}`;
 
   const banner = document.querySelector('.demo-banner');
