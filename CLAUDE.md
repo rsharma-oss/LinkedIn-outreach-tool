@@ -38,6 +38,23 @@ Supporting docs (keep these updated):
 
 ---
 
+## WarmLI rebrand — Dec 13, 2026
+
+The product is now **WarmLI** — "the people who trust you, kept warm." Wordmark: **Warm** in navy + **LI** in amber (Sora 700). Growth Automated stays as the maker brand.
+
+- **Core rule** (from the warmli-howto-recode brief): blue is the room, amber is the hearth. Amber appears only at warmth moments — the LI in the wordmark, the hero primary CTA, the "Don't wait for both" reassurance callout, warmth-insight lines inside tool cards, and the Willis hearth-glow. Never on nav, step numbers, tier chips, or full surfaces.
+- **How-to page:** fully recoded as a self-contained HTML per the brief (navy hero, amber-glow key-phrase, soft-green "trust list" on the privacy FAQ, Sora+Inter from Google Fonts, inline FAQ schema). The original LinkVault version was retired in the Dec 13 swap.
+- **Chrome wordmark:** the hex-vault SVG is retired; `.lv-hdr-brand-word` now renders `Warm<span class="lv-li">LI</span>` with the LI accent in `--amber`. `.lv-hdr-brand-ga` keeps the GA sub-logo.
+- **Fonts:** dropped Assistant, added Sora 700 for the wordmark. `--lv-wordmark` in tokens.css aliases to Sora.
+- **Every themed/demo page:** title → `WarmLI · X`, footer tagline → `WarmLI — the people who trust you, kept warm. By Growth Automated.`, meta `theme-color` → navy `#0A2A4D`.
+- **Willis config:** `productName: 'WarmLI'`, tagline updated, "What is WarmLI?" starter article rewritten, "LinkVault has no server" prose in the privacy modal + icp-picker config-load alerts all now say WarmLI.
+- **Kept verbatim** (serialization + assets): the `linkvault-icp` config format identifier (saved configs still round-trip), the `linkvault-mark.png` asset, the internal `lv-*` CSS prefix, and `ga_icp_*` cache keys.
+- **Not touched this pass:** offline bundles (built artifacts — will pick up WarmLI on the next inliner regen), icp-finder-prototype.html (unlisted), smoke-test.html (internal). These are harmless to defer.
+
+Cache-bust after the rebrand: `chrome.css?v=9`, `tokens.css?v=2`, `willis-articles.js?v=5`, `privacy-monitor.js?v=3`, `icp-picker.js?v=6`. `chrome.js?v=3` unchanged.
+
+---
+
 ## Kimi redesign — Nov 2026 (where it stands)
 
 Shipped the Kimi redesign across every themed page. Phase progression:

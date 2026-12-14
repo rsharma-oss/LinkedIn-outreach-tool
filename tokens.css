@@ -44,7 +44,7 @@
 
   /* ---- type ---- */
   --lv-font:      "Inter", system-ui, -apple-system, sans-serif;
-  --lv-wordmark:  var(--lv-font); /* Nov 2026: wordmark uses Inter 600 — Assistant dropped */
+  --lv-wordmark:  "Sora", var(--lv-font); /* Dec 2026: WarmLI rebrand → Sora 700 for the wordmark */
   --lv-fs-micro:  12px;  --lv-lh-micro: 16px;
   --lv-fs-small:  13px;  --lv-lh-small: 18px;
   --lv-fs-body:   14px;  --lv-lh-body: 20px;

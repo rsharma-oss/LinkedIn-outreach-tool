@@ -4,10 +4,12 @@ _Last updated: November 13, 2026_
 
 ---
 
-## 🔴 Blocker — Brand rename
+## ✅ Resolved — Brand rename
 
-### Rename "LinkVault" — competition in the name space
-- **Status:** 🔴 Open · raised November 13, 2026 · blocks public rollout under the new domain.
+### Rename "LinkVault" → "WarmLI"
+- **Status:** ✅ **Shipped December 13, 2026.** Name chosen: **WarmLI**, tagline "The people who trust you, kept warm." Wordmark: "Warm" in navy + "LI" in amber, Sora 700. Rebranded the how-to landing (full recode from the warmli-howto-recode design package), the five app/demo pages' chrome wordmark + titles + fonts (dropped Assistant, added Sora) + footer tagline, Willis config (productName, tagline, "What is WarmLI?" starter article + privacy-monitor callouts + icp-picker config-load alerts), index redirects, and the /playbook landing. The `linkvault-icp` config format identifier is kept as a serialization constant so saved configs still round-trip.
+- **Not touched in this pass:** offline bundles (built artifacts — will regen from current source on next ship), icp-finder-prototype.html (unlisted), smoke-test.html (internal QA), the `lv-*` CSS prefix (internal namespace, not user-facing), and the `linkvault-mark.png` asset. These can bake in later without blocking the rebrand.
+- **Original issue:** 🔴 raised November 13, 2026 — a different product was using the LinkVault name in the LinkedIn / outreach space.
 - **Why:** a different product is already using the LinkVault name (same space — LinkedIn / outreach tooling). Staying on the name invites confusion, inbound-traffic leakage, and avoidable trademark exposure. Decided to rebrand before pushing the toolkit under `linkvault.growthautomated.ai` / making the repo private.
 - **What a rename touches:** the product name is baked into — not an exhaustive list, but the places to hit first:
   - **Domain / hosting:** `CNAME` in repo root, the custom-domain config in Cloudflare Pages, the GoDaddy CNAME record (still deferred), the "Open the deployed app" shortcut, the plan in `CLAUDE.md`.

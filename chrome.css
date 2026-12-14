@@ -44,10 +44,12 @@ body[data-lv-chrome]{
 }
 .lv-hdr-brand-word{
   font-family:var(--lv-wordmark);
-  font-weight:600;font-size:18px;line-height:1;
+  font-weight:700;font-size:18px;line-height:1;
   letter-spacing:-0.01em;
   color:var(--lv-ink);
 }
+/* WarmLI rebrand: the LI in the wordmark is the one amber moment in the chrome. */
+.lv-hdr-brand-word .lv-li{color:#F59E0B;}
 /* "by Growth Automated" sub-logo (uses the GA SVG) */
 .lv-hdr-brand-ga{
   display:inline-block;

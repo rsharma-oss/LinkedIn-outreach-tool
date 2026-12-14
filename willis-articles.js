@@ -3,13 +3,13 @@
    Categories (browse order): Start here · Get your data · Loading your data · Dashboard ·
    ICP Finder · Outreach Playbook · Privacy · Browser & device · Reference · Help & feedback. */
 
-/* LinkVault's Willis config — the SITE layer. The willis.js engine ships neutral and reads
-   window.WILLIS_CONFIG; all LinkVault-specific data (booking link, report email, branding)
+/* WarmLI's Willis config — the SITE layer. The willis.js engine ships neutral and reads
+   window.WILLIS_CONFIG; all WarmLI-specific data (booking link, report email, branding)
    lives here so the engine stays a drop-in reusable kit for other apps. */
 window.WILLIS_CONFIG = {
   name: 'Willis',
-  productName: 'LinkVault',
-  tagline: 'Your guide to LinkVault · online',
+  productName: 'WarmLI',
+  tagline: 'Your guide to WarmLI · online',
   placeholder: "Whatchu talkin' 'bout, Willis?",
   reportEmail: 'rahul@growthautomated.ai',
   actions: [
@@ -21,15 +21,15 @@ window.WILLIS_CONFIG = {
 window.WILLIS_ARTICLES = [
 
 /* ──────────────── Start here ──────────────── */
-{ id:"what-is-toolkit", title:"What is LinkVault?", cat:"Start here",
-  k:"what is linkvault toolkit overview about intro three tools summary",
-  body:`<p><b>LinkVault</b> — the LinkedIn outreach toolkit by Growth Automated — is a set of <b>three free, private tools</b> that turn your LinkedIn data export into something useful:</p>
+{ id:"what-is-toolkit", title:"What is WarmLI?", cat:"Start here",
+  k:"what is warmli linkvault toolkit overview about intro three tools summary",
+  body:`<p><b>WarmLI</b> — the people who trust you, kept warm — is a set of <b>three free, private tools</b> that turn your LinkedIn data export into a short, ranked outreach list:</p>
   <ul>
-    <li><b>📊 Dashboard</b> — analytics on your whole network.</li>
-    <li><b>🎯 ICP Finder</b> — scores every connection so you know who to reach out to.</li>
-    <li><b>📋 Playbook</b> — a priority queue + ready-to-send message templates.</li>
+    <li><b>Dashboard</b> — your network at a glance.</li>
+    <li><b>ICP Finder</b> — scores every connection so you know who to reach out to.</li>
+    <li><b>Playbook</b> — a priority queue + ready-to-send message templates.</li>
   </ul>
-  <p>No account, no cost, and <b>nothing leaves your browser</b>. Built for B2B teams who do outreach on LinkedIn, and it works for any network.</p>` },
+  <p>No account, no cost, and <b>nothing leaves your browser</b>. Built by Growth Automated for B2B teams who do outreach on LinkedIn — and it works for any network.</p>` },
 
 { id:"which-tool-first", title:"Which tool should I use first?", cat:"Start here",
   k:"start first which tool order flow dashboard icp playbook begin",
@@ -95,7 +95,7 @@ window.WILLIS_ARTICLES = [
 
 { id:"upload-monitor", title:"Does my data get uploaded? (live monitor)", cat:"Privacy",
   k:"upload monitor privacy data safe leave device bytes sent server chrome permission folder read network secure",
-  body:`<p><b>No.</b> LinkVault has no server — your export is read into this page and never sent anywhere. To prove it, there's a <b>live upload monitor</b> 🛡 in the top bar that counts every byte this page tries to send to any server. It stays at <b>0 B uploaded</b>, and would turn <b>red the instant</b> anything left your device. Click it any time for the details.</p>
+  body:`<p><b>No.</b> WarmLI has no server — your export is read into this page and never sent anywhere. To prove it, there's a <b>live upload monitor</b> 🛡 in the top bar that counts every byte this page tries to send to any server. It stays at <b>0 B uploaded</b>, and would turn <b>red the instant</b> anything left your device. Click it any time for the details.</p>
   <p><b>Why does Chrome ask permission?</b> When you click <b>Select Folder</b>, Chrome shows a "view files" prompt — that's its standard permission for any site that reads a local folder. It just lets the tool read your CSVs <b>into this page</b>; nothing is copied off your device. Prefer to skip it? Use <b>📁 Choose CSV Files</b> instead.</p>` },
 
 { id:"empty-data", title:"My charts or tabs are empty — what's wrong?", cat:"Loading your data",
@@ -373,7 +373,7 @@ window.WILLIS_ARTICLES = [
     <li><b>ICP customizer</b> — 4 vertical presets (DTC · B2B SaaS · Telecom · Financial Services), one-click per-row tiering from your own network, Save/Load config.</li>
     <li><b>WCAG AA theming</b> — light is the default; dark meets contrast; no flash of the wrong theme on load.</li>
     <li><b>Safari-hardened loader</b> — drop a .zip (any case), add files later without losing what's loaded, and a banner names anything that didn't mount.</li>
-    <li><b>Privacy, stated</b> — the live "0 B uploaded" monitor plus an explicit list of files LinkVault never opens.</li>
+    <li><b>Privacy, stated</b> — the live "0 B uploaded" monitor plus an explicit list of files WarmLI never opens.</li>
   </ul>
   <p>Have a question about a specific feature? Search the help panel — most features have their own article.</p>` }
 

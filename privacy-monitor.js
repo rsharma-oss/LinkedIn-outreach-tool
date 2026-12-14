@@ -75,12 +75,12 @@
   function buildModal(){
     if(document.getElementById('lvpm-ov')) return;
     var p1 = HAS_FS
-      ? 'When you pick your export folder, <b>'+BROWSER+' asks permission to read it</b> — that’s its standard prompt for any site that opens a local folder. The files are read <b>only into this page’s memory</b>. LinkVault has no server and uploads nothing.'
-      : 'Your export is read <b>only into this page’s memory</b> — '+BROWSER+' never sends it anywhere. LinkVault has no server and uploads nothing.';
+      ? 'When you pick your export folder, <b>'+BROWSER+' asks permission to read it</b> — that’s its standard prompt for any site that opens a local folder. The files are read <b>only into this page’s memory</b>. WarmLI has no server and uploads nothing.'
+      : 'Your export is read <b>only into this page’s memory</b> — '+BROWSER+' never sends it anywhere. WarmLI has no server and uploads nothing.';
     var p3 = HAS_FS
       ? 'Prefer not to grant folder access? Use <b>📁 Choose CSV Files</b> instead — same data, no folder prompt.'
       : 'Load your data with <b>📁 Choose CSV Files</b> — it never leaves your device.';
-    var ov = el('<div class="lvpm-ov" id="lvpm-ov" role="dialog" aria-modal="true" aria-label="How LinkVault protects your data">'+
+    var ov = el('<div class="lvpm-ov" id="lvpm-ov" role="dialog" aria-modal="true" aria-label="How WarmLI protects your data">'+
       '<div class="lvpm-modal">'+
         '<h3>🛡 Your data never leaves this page</h3>'+
         '<p>'+p1+'</p>'+

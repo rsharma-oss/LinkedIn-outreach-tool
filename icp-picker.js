@@ -329,8 +329,8 @@ window.ICP_K = window.ICP_K || { kw:'ga_icp_kw_proto', exact:'ga_icp_exact_proto
       var cfg; try{ cfg=JSON.parse(e.target.result); }catch(err){ alert('Could not read that file: '+err.message); return; }
       var t1, t2, t3, meta, isNew=false;
       if(cfg && cfg.tiers && cfg.tiers.t1 && cfg.tiers.t2 && cfg.tiers.t3){
-        if(cfg.format && cfg.format!==FORMAT){ alert('Not a LinkVault ICP config (format: '+cfg.format+').'); return; }
-        if(cfg.version && cfg.version>VERSION){ alert('This config is version '+cfg.version+'; update LinkVault to load it.'); return; }
+        if(cfg.format && cfg.format!==FORMAT){ alert('Not a WarmLI ICP config (format: '+cfg.format+').'); return; }
+        if(cfg.version && cfg.version>VERSION){ alert('This config is version '+cfg.version+'; update WarmLI to load it.'); return; }
         isNew=true;
         t1=arr(cfg.tiers.t1.keywords); t2=arr(cfg.tiers.t2.keywords); t3=arr(cfg.tiers.t3.keywords);
         meta={ name:cfg.name||'Loaded ICP', domain:arr(cfg.domain),

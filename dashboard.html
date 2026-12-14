@@ -5,10 +5,10 @@
 <script>window.__gaErrs=[];addEventListener('error',function(e){try{window.__gaErrs.push((e.message||'error')+' @'+((e.filename||'').split('/').pop())+':'+(e.lineno||0));if(window.__gaErrs.length>10)window.__gaErrs.shift();}catch(_){}});</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkVault · Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="chrome.css?v=8">
+<title>WarmLI · Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=2">
+<link rel="stylesheet" href="chrome.css?v=9">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -346,7 +346,7 @@ td{padding:10px 12px;font-size:0.82rem;vertical-align:middle;}
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0A66C2">
+<meta name="theme-color" content="#0A2A4D">
 <style>/* WCAG light-mode app-view overrides (July 15 2026) — dark unchanged */
 [data-theme="light"] .tab{color:rgba(15,23,42,0.62);}
 [data-theme="light"] .demo-banner{color:#5b21b6;}
@@ -365,15 +365,11 @@ td{padding:10px 12px;font-size:0.82rem;vertical-align:middle;}
 <!-- HEADER -->
 <header class="lv-hdr">
   <div class="lv-hdr-l">
-    <a href="how-to.html" class="lv-hdr-brand" aria-label="LinkVault, by Growth Automated — home">
-      <svg class="lv-hdr-brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path d="M14 2L25 8V20L14 26L3 20V8L14 2Z" fill="currentColor"/>
-        <path d="M11 13H17M11 16H17M12 10V18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span class="lv-hdr-brand-text"><span class="lv-hdr-brand-word">LinkVault</span><span class="lv-hdr-brand-ga" role="img" aria-label="by Growth Automated"></span></span>
+    <a href="how-to.html" class="lv-hdr-brand" aria-label="WarmLI, by Growth Automated — home">
+      <span class="lv-hdr-brand-text"><span class="lv-hdr-brand-word">Warm<span class="lv-li">LI</span></span><span class="lv-hdr-brand-ga" role="img" aria-label="by Growth Automated"></span></span>
     </a>
   </div>
-  <nav class="lv-hdr-c" aria-label="LinkVault workflow steps">
+  <nav class="lv-hdr-c" aria-label="WarmLI workflow steps">
     <ol class="lv-steps">
       <li><a href="dashboard.html" class="lv-step" data-step="dashboard"><span class="lv-step-num"><span class="lv-step-num-digit">1</span></span><span class="lv-step-label">Dashboard</span></a></li>
       <li><a href="icp-finder.html" class="lv-step" data-step="icp"><span class="lv-step-num"><span class="lv-step-num-digit">2</span></span><span class="lv-step-label">ICP Finder</span></a></li>
@@ -396,7 +392,7 @@ td{padding:10px 12px;font-size:0.82rem;vertical-align:middle;}
 <div id="load-screen">
   <div class="load-card">
     <div class="load-icon">📊</div>
-    <div class="load-title">LinkVault Dashboard</div>
+    <div class="load-title">WarmLI Dashboard</div>
     <div class="load-sub">Your LinkedIn network, parsed and ranked in your browser. Nothing leaves your device.</div>
 
     <!-- Phase 3b: see-the-tool-first CTA, above the fold, no scrolling required -->
@@ -426,7 +422,7 @@ td{padding:10px 12px;font-size:0.82rem;vertical-align:middle;}
       <div class="pm-row"><span class="pm-file">Reactions / Comments</span><span class="pm-use">Engagement activity charts</span><span class="pm-loc">browser only</span></div>
       <div class="pm-row"><span class="pm-file">Profile / Positions</span><span class="pm-use">Your own profile snapshot</span><span class="pm-loc">browser only</span></div>
       <div class="pm-note">No server. No upload. All processing runs in your browser's local memory and disappears when you close the tab.</div>
-      <div class="pm-ignore" style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border2);font-size:0.72rem;color:var(--tx2);line-height:1.55;"><b style="color:var(--tx);">🚫 And what it never opens.</b> Your export also contains ad clicks, ad-targeting profile, login IPs &amp; security history, billing receipts, phone numbers and email addresses. LinkVault <b>never reads those files</b> — they have nothing to do with outreach.</div>
+      <div class="pm-ignore" style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border2);font-size:0.72rem;color:var(--tx2);line-height:1.55;"><b style="color:var(--tx);">🚫 And what it never opens.</b> Your export also contains ad clicks, ad-targeting profile, login IPs &amp; security history, billing receipts, phone numbers and email addresses. WarmLI <b>never reads those files</b> — they have nothing to do with outreach.</div>
     </div>
 
     <!-- DROP ZONE -->
@@ -3910,11 +3906,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 </script>
 <!-- Willis help widget -->
-<footer class="lv-ftr"><div class="lv-ftr-inner"><a href="https://growthautomated.ai" target="_blank" rel="noopener" class="lv-ftr-logo" aria-label="Growth Automated"></a><div class="lv-ftr-promise">🔒 Your data never leaves this browser.</div><div class="lv-ftr-tag"><strong>LinkVault</strong> — the LinkedIn outreach toolkit by <a href="https://growthautomated.ai" target="_blank" rel="noopener">Growth Automated</a> · Not affiliated with LinkedIn</div><div class="lv-ftr-links"><button type="button" class="lv-ftr-btn" onclick="window.Willis&&Willis.open();return false;">Ask Willis</button><a href="#" onclick="window.reportIssue&&reportIssue();return false;">Report an issue</a></div></div></footer>
+<footer class="lv-ftr"><div class="lv-ftr-inner"><a href="https://growthautomated.ai" target="_blank" rel="noopener" class="lv-ftr-logo" aria-label="Growth Automated"></a><div class="lv-ftr-promise">🔒 Your data never leaves this browser.</div><div class="lv-ftr-tag"><strong>WarmLI</strong> — the people who trust you, kept warm. By <a href="https://growthautomated.ai" target="_blank" rel="noopener">Growth Automated</a>. Not affiliated with LinkedIn.</div><div class="lv-ftr-links"><button type="button" class="lv-ftr-btn" onclick="window.Willis&&Willis.open();return false;">Ask Willis</button><a href="#" onclick="window.reportIssue&&reportIssue();return false;">Report an issue</a></div></div></footer>
 <script src="lv-warmth.js?v=1"></script>
 <script src="lv-a11y.js?v=1"></script>
-<script src="privacy-monitor.js?v=2"></script>
-<script src="willis-articles.js?v=4"></script>
+<script src="privacy-monitor.js?v=3"></script>
+<script src="willis-articles.js?v=5"></script>
 <script src="willis.js?v=4"></script>
 <script defer src="chrome.js?v=3"></script>
 </body>
