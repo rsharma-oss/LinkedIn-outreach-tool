@@ -8,7 +8,7 @@
 <title>WarmLI · Outreach Playbook</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css?v=2">
-<link rel="stylesheet" href="chrome.css?v=9">
+<link rel="stylesheet" href="chrome.css?v=10">
 <style>
   /* Phase 4a: Playbook's split --bg-primary/--text-primary scheme now aliases
      through Kimi's --lv-* tokens (defined in tokens.css). One unified palette
@@ -1168,7 +1168,10 @@ function showTab(id, el) {
   const dateStr = exported.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
 
   // ── Update header & banner ─────────────────────────────────────────────────
-  document.querySelector('.header-sub').textContent =
+  // The shared WarmLI header (.lv-hdr) has no .header-sub, so guard it: an unguarded
+  // write here threw and aborted the whole live-data swap, leaving the page in demo mode.
+  const headerSub = document.querySelector('.header-sub');
+  if (headerSub) headerSub.textContent =
     `[Your Company] · ${totalConns.toLocaleString()} Connections Analysed · ${dateStr}`;
 
   const banner = document.querySelector('.demo-banner');
